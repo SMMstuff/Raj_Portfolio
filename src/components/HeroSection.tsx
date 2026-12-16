@@ -209,7 +209,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="hidden sm:flex flex-col gap-1.5 w-44 p-3 rounded-2xl glass-card border border-[#397BFF]/25 shadow-[0_14px_30px_-10px_rgba(37,99,235,0.2)] absolute -top-2 -left-4 xl:-left-10 z-20"
+                className="hidden sm:flex flex-col gap-1.5 w-40 p-3 rounded-2xl glass-card border border-[#397BFF]/25 shadow-[0_14px_30px_-10px_rgba(37,99,235,0.2)] absolute -top-3 -left-4 xl:-left-14 z-20"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
