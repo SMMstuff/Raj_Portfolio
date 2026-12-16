@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { BackgroundEffects } from './components/BackgroundEffects';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -22,6 +23,7 @@ export function App() {
         <PlatformsShowcase />
         <ContactSection />
       </main>
+      <SpeedInsights />
     </div>
   );
 }
