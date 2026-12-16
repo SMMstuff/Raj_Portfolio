@@ -26,12 +26,12 @@ export const Navbar: React.FC = () => {
           {/* Logo / Wordmark */}
           <a
             href="#home"
-            className="group inline-flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-slate-900"
+            className="group inline-flex items-center gap-2 font-display text-3xl sm:text-[34px] font-bold tracking-tight text-slate-900"
           >
             <span>RG</span>
             <span className="text-gradient">.</span>
-            <span className="hidden sm:inline-block ml-1.5 text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-slate-500 border-l border-slate-300 pl-2.5">
-              Performance
+            <span className="hidden sm:inline-block ml-2 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-slate-600 border-l border-slate-300 pl-3">
+              Raj Gandhi
             </span>
           </a>
 

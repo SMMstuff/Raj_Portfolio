@@ -4,7 +4,7 @@ import { MapPin, Calendar, CheckCircle2, Award } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolioData';
 
 export const ExperienceTimeline: React.FC = () => {
-  const [activeId, setActiveId] = useState<string>(EXPERIENCES[2].id);
+  const [activeId, setActiveId] = useState<string>(EXPERIENCES[0].id);
 
   return (
     <section id="experience" className="relative py-20 lg:py-28">

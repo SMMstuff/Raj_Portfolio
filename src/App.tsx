@@ -6,7 +6,6 @@ import { AboutSection } from './components/AboutSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { SkillsSection } from './components/SkillsSection';
 import { PlatformsShowcase } from './components/PlatformsShowcase';
-import { AiMarketingSection } from './components/AiMarketingSection';
 import { ContactSection } from './components/ContactSection';
 
 export function App() {
@@ -21,7 +20,6 @@ export function App() {
         <ExperienceTimeline />
         <SkillsSection />
         <PlatformsShowcase />
-        <AiMarketingSection />
         <ContactSection />
       </main>
     </div>

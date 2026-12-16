@@ -146,24 +146,7 @@ export const PerformanceSnapshot: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Group 1: Agency & ASO Scope */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-900">
-            <Briefcase className="w-4 h-4 text-[#2563EB]" />
-            <span>Agency Portfolio &amp; ASO Experience</span>
-            <span className="text-xs font-normal text-slate-500">
-              (Rajarshi Solutions &amp; ASO Scope)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {PREVIOUS_EXPERIENCE_STATS.map((item, idx) => (
-              <StatCard key={item.id} item={item} index={idx} />
-            ))}
-          </div>
-        </div>
-
-        {/* Group 2: Separate Current-Role Highlight */}
+        {/* Group 1: Current-Role Highlight First */}
         <div className="p-6 sm:p-8 rounded-3xl glass-card gradient-border space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -186,6 +169,23 @@ export const PerformanceSnapshot: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {CURRENT_ROLE_STATS.map((item, idx) => (
+              <StatCard key={item.id} item={item} index={idx} />
+            ))}
+          </div>
+        </div>
+
+        {/* Group 2: Agency & ASO Scope */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-900">
+            <Briefcase className="w-4 h-4 text-[#2563EB]" />
+            <span>Agency Portfolio &amp; ASO Experience</span>
+            <span className="text-xs font-normal text-slate-500">
+              (Rajarshi Solutions &amp; ASO Scope)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {PREVIOUS_EXPERIENCE_STATS.map((item, idx) => (
               <StatCard key={item.id} item={item} index={idx} />
             ))}
           </div>

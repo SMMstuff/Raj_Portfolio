@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail,
@@ -6,13 +6,10 @@ import {
   Phone,
   Linkedin,
   ArrowUpRight,
-  Info,
 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
 
 export const ContactSection: React.FC = () => {
-  const [showLinkedinNote, setShowLinkedinNote] = useState(false);
-
   return (
     <section id="contact" className="relative py-20 lg:py-28">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -89,22 +86,17 @@ export const ContactSection: React.FC = () => {
               <ArrowUpRight className="w-4 h-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={() => setShowLinkedinNote((v) => !v)}
+            <a
+              href={CONTACT_INFO.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-800 bg-white border border-slate-200 hover:border-[#0A66C2]/55 transition-colors shadow-sm"
             >
               <Linkedin className="w-4 h-4 text-[#0A66C2]" />
-              <span>LinkedIn (Placeholder)</span>
-            </button>
+              <span>{CONTACT_INFO.linkedinDisplay}</span>
+              <ArrowUpRight className="w-4 h-4 text-slate-400" />
+            </a>
           </div>
-
-          {showLinkedinNote && (
-            <div className="max-w-xl mx-auto flex items-start gap-2.5 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 text-left">
-              <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-              <span>{CONTACT_INFO.linkedinPlaceholderNote}</span>
-            </div>
-          )}
         </motion.div>
       </div>
     </section>

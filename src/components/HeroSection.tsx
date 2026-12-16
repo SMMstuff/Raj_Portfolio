@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -8,44 +8,50 @@ import {
   Activity,
   Sparkles,
   Linkedin,
-  Info,
 } from 'lucide-react';
 import { PlatformLogo } from './PlatformLogos';
 import { CONTACT_INFO } from '../data/portfolioData';
 import rajPortrait from '../assets/raj-gandhi.jpg';
 
 export const HeroSection: React.FC = () => {
-  const [showLinkedinNote, setShowLinkedinNote] = useState(false);
-
   return (
     <section
       id="home"
-      className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden"
+      className="relative pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 space-y-7">
+          <div className="lg:col-span-6 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-[#397BFF]/25"
+              className="space-y-2.5"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563EB]" />
-              </span>
-              <span className="text-xs font-semibold tracking-[0.18em] uppercase text-[#2563EB]">
-                HELLO, I&apos;M RAJ GANDHI
-              </span>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border border-[#397BFF]/30">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563EB]" />
+                </span>
+                <span className="text-sm sm:text-base font-bold tracking-[0.14em] uppercase text-[#2563EB]">
+                  HELLO, I&apos;M RAJ GANDHI
+                </span>
+              </div>
+
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+                Raj Gandhi{' '}
+                <span className="text-lg sm:text-xl font-semibold text-slate-500">
+                  · Performance Marketing Specialist
+                </span>
+              </div>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.08] tracking-tight text-slate-900"
+              className="font-display text-4xl sm:text-5xl xl:text-[54px] font-bold leading-[1.08] tracking-tight text-slate-900"
             >
               Turning Data Into{' '}
               <span className="text-gradient-blue-purple">Growth.</span>{' '}
@@ -114,70 +120,55 @@ export const HeroSection: React.FC = () => {
                   <span>Email</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={() => setShowLinkedinNote((v) => !v)}
-                  aria-label="LinkedIn Profile Placeholder"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 hover:text-slate-950 hover:border-[#397BFF]/50 transition-all"
+                <a
+                  href={CONTACT_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Raj Gandhi LinkedIn Profile"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 hover:text-slate-950 hover:border-[#0A66C2]/55 transition-all"
                 >
                   <Linkedin className="w-4 h-4 text-[#0A66C2]" />
                   <span>LinkedIn</span>
-                </button>
+                </a>
               </div>
             </motion.div>
-
-            {showLinkedinNote && (
-              <motion.div
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2.5 p-3 rounded-xl bg-white/95 border border-[#397BFF]/30 text-xs text-slate-600 shadow-sm"
-              >
-                <Info className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
-                <span>
-                  LinkedIn profile link placeholder: add your verified LinkedIn URL in{' '}
-                  <code className="text-slate-900 font-medium">src/data/portfolioData.ts</code> or
-                  connect via{' '}
-                  <a href={`mailto:${CONTACT_INFO.email}`} className="text-[#2563EB] underline">
-                    {CONTACT_INFO.email}
-                  </a>
-                  .
-                </span>
-              </motion.div>
-            )}
           </div>
 
-          {/* RIGHT COLUMN — Creative Marketing Command Center */}
+          {/* RIGHT COLUMN — Larger Portrait Showcase & Floating Ad Stack */}
           <div className="lg:col-span-6 relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="relative mx-auto max-w-[580px] min-h-[500px] sm:min-h-[540px] flex items-center justify-center px-2 sm:px-8"
+              className="relative mx-auto max-w-[620px] min-h-[540px] sm:min-h-[580px] flex items-center justify-center px-2 sm:px-6"
             >
               {/* Ambient Pastel Glow Behind Portrait */}
               <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#397BFF]/20 via-[#8757FF]/15 to-[#35D6E8]/20 blur-3xl" />
 
-              {/* Central Portrait Frame */}
-              <div className="relative z-10 w-[260px] sm:w-[290px] h-[365px] sm:h-[400px] rounded-3xl glass-card gradient-border p-3.5 flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(37,99,235,0.22)]">
-                <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              {/* Central Larger Portrait Frame */}
+              <div className="relative z-10 w-[300px] sm:w-[350px] lg:w-[370px] h-[430px] sm:h-[490px] lg:h-[515px] rounded-3xl glass-card gradient-border p-3.5 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(37,99,235,0.24)]">
+                <div className="flex items-center justify-between text-xs text-slate-500 px-1.5">
+                  <span className="inline-flex items-center gap-2 font-display text-base sm:text-lg font-bold text-slate-900">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     Raj Gandhi
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/70 text-[10px] font-semibold tracking-wider uppercase text-[#2563EB]">
+                  <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200/70 text-[10px] font-semibold tracking-wider uppercase text-[#2563EB]">
                     Specialist
                   </span>
                 </div>
 
-                {/* Uploaded Portrait Photo */}
+                {/* Uploaded Portrait Photo (Bigger Frame) */}
                 <div className="relative flex-1 my-2.5 rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100">
                   <img
                     src={rajPortrait}
                     alt="Raj Gandhi — Performance Marketing Specialist"
                     className="w-full h-full object-cover object-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent flex items-end p-3">
-                    <p className="text-[11px] font-medium text-white/95 tracking-wide">
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent flex flex-col justify-end p-3.5">
+                    <p className="font-display text-base sm:text-lg font-bold text-white leading-tight">
+                      Raj Gandhi
+                    </p>
+                    <p className="text-[11px] font-medium text-white/90 tracking-wide">
                       Performance Marketing · Vadodara
                     </p>
                   </div>
@@ -191,7 +182,7 @@ export const HeroSection: React.FC = () => {
                       <TrendingUp className="w-3 h-3" /> Growth
                     </span>
                   </div>
-                  <svg viewBox="0 0 220 40" className="w-full h-8 overflow-visible">
+                  <svg viewBox="0 0 220 36" className="w-full h-7 overflow-visible">
                     <defs>
                       <linearGradient id="heroLineGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
                         <stop stopColor="#0891B2" />
@@ -200,7 +191,7 @@ export const HeroSection: React.FC = () => {
                       </linearGradient>
                     </defs>
                     <motion.path
-                      d="M 4 34 C 36 31, 52 22, 80 24 C 108 26, 126 13, 156 15 C 180 16, 198 6, 216 4"
+                      d="M 4 32 C 36 29, 52 20, 80 22 C 108 24, 126 12, 156 14 C 180 15, 198 6, 216 4"
                       fill="none"
                       stroke="url(#heroLineGrad)"
                       strokeWidth="2.8"
@@ -218,7 +209,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="hidden sm:flex flex-col gap-1.5 w-44 p-3 rounded-2xl glass-card border border-[#397BFF]/25 shadow-[0_14px_30px_-10px_rgba(37,99,235,0.2)] absolute top-2 -left-2 lg:-left-6 z-20"
+                className="hidden sm:flex flex-col gap-1.5 w-44 p-3 rounded-2xl glass-card border border-[#397BFF]/25 shadow-[0_14px_30px_-10px_rgba(37,99,235,0.2)] absolute -top-2 -left-4 xl:-left-10 z-20"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -242,7 +233,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, 9, 0] }}
                 transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                className="hidden sm:flex flex-col gap-2 w-44 p-3 rounded-2xl glass-card border border-[#8757FF]/25 shadow-[0_14px_30px_-10px_rgba(124,58,237,0.18)] absolute bottom-4 -right-2 lg:-right-6 z-20"
+                className="hidden sm:flex flex-col gap-2 w-44 p-3 rounded-2xl glass-card border border-[#8757FF]/25 shadow-[0_14px_30px_-10px_rgba(124,58,237,0.18)] absolute -bottom-2 -right-4 xl:-right-10 z-20"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -265,7 +256,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -7, 0], rotate: [0, 2, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-2xl glass-card border border-slate-200/90 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.14)] absolute -top-4 right-1 sm:top-6 sm:-right-2 lg:-right-5 z-20"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-2xl glass-card border border-slate-200/90 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.14)] absolute -top-4 right-1 sm:top-8 sm:-right-2 xl:-right-6 z-20"
               >
                 <div className="p-0.5 rounded-xl bg-slate-100">
                   <PlatformLogo id="apple-ads" className="w-7 h-7" />
@@ -280,7 +271,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, 7, 0] }}
                 transition={{ duration: 5.1, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl glass-card border border-slate-200/90 absolute bottom-24 sm:-left-2 lg:-left-5 z-20"
+                className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl glass-card border border-slate-200/90 absolute bottom-28 sm:-left-2 xl:-left-8 z-20"
               >
                 <PlatformLogo id="linkedin-ads" className="w-6 h-6" />
                 <div>
@@ -293,7 +284,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }}
-                className="flex items-center gap-2 px-3 py-2 rounded-full glass-card border border-[#0891B2]/30 shadow-[0_12px_28px_-10px_rgba(8,145,178,0.2)] absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-12 sm:translate-x-0 z-20"
+                className="flex items-center gap-2 px-3 py-2 rounded-full glass-card border border-[#0891B2]/30 shadow-[0_12px_28px_-10px_rgba(8,145,178,0.2)] absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-10 sm:translate-x-0 z-20"
               >
                 <PlatformLogo id="chatgpt" className="w-6 h-6" />
                 <PlatformLogo id="claude" className="w-6 h-6" />
